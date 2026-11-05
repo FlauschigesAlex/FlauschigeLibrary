@@ -4,7 +4,6 @@ import at.flauschigesalex.lib.base.time.countdown.CountdownFieldDisplay.FIRST_NO
 import java.time.Duration
 import at.flauschigesalex.lib.base.time.countdown.CountdownUnit.*
 
-@Suppress("unused")
 /**
  * @param display Determines the visible [timeunits][CountdownUnit] by mapping them with a suffix.
  * @param fieldDisplay Determines the visibility of fields depending on its value.
@@ -14,6 +13,8 @@ import at.flauschigesalex.lib.base.time.countdown.CountdownUnit.*
  *
  * @see [CountdownFieldDisplay]
  */
+@Suppress("unused")
+@Deprecated("Legacy countdown implementation")
 open class CountdownFormat(display: Map<CountdownUnit, String>,
                            private val fieldDisplay: CountdownFieldDisplay,
                            internal val spacer: String = "",
@@ -70,6 +71,7 @@ open class CountdownFormat(display: Map<CountdownUnit, String>,
     }
 }
 
+@Deprecated("Legacy countdown implementation")
 enum class CountdownFieldDisplay {
     /**
      * Displays any field that has a value greater than zero.

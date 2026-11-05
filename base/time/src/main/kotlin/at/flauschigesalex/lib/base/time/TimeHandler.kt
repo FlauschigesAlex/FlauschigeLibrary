@@ -6,6 +6,7 @@ import java.time.*
 import java.time.temporal.*
 
 @Suppress("unused", "MemberVisibilityCanBePrivate")
+@Deprecated("Legacy countdown implementation", ReplaceWith("Instant", "kotlin.time.Instant"))
 class TimeHandler private constructor(val temporal: Temporal) : Temporal, Comparable<TimeHandler> {
 
     companion object {
@@ -13,20 +14,24 @@ class TimeHandler private constructor(val temporal: Temporal) : Temporal, Compar
         /**
          * Creates a TimeHandler with the current time as its value.
          */
+        @Deprecated("Legacy countdown implementation", ReplaceWith("Instant", "kotlin.time.Instant"))
         fun now(): TimeHandler = ofEpochMilli(System.currentTimeMillis())
 
         /**
          * Creates a TimeHandler with the provided epoch-millisecond as its value.
          */
+        @Deprecated("Legacy countdown implementation", ReplaceWith("Instant", "kotlin.time.Instant"))
         fun ofEpochMilli(millisecond: Long): TimeHandler = TimeHandler(Instant.ofEpochMilli(millisecond))
         /**
          * Creates a TimeHandler with the provided epoch-second as its value.
          */
+        @Deprecated("Legacy countdown implementation", ReplaceWith("Instant", "kotlin.time.Instant"))
         fun ofEpochSecond(second: Long): TimeHandler = TimeHandler(Instant.ofEpochSecond(second))
 
         /**
          * Creates a TimeHandler with the provided [temporal][Temporal] as its value.
          */
+        @Deprecated("Legacy countdown implementation", ReplaceWith("Instant", "kotlin.time.Instant"))
         fun ofTemporal(temporal: Temporal): TimeHandler = TimeHandler(temporal)
     }
 
@@ -46,6 +51,7 @@ class TimeHandler private constructor(val temporal: Temporal) : Temporal, Compar
         return Instant.from(temporal).compareTo(Instant.from(other.temporal))
     }
 
+    @Deprecated("Legacy countdown implementation", ReplaceWith("Instant", "kotlin.time.Instant"))
     fun toCountdown(other: Temporal, format: CountdownFormat): String {
         val duration = Duration.between(this, other)
         return Countdown.create(duration, format)

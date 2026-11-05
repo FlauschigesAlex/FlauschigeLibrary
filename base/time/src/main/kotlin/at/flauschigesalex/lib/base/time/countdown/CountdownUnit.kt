@@ -4,8 +4,11 @@ import java.time.Duration
 import java.time.temporal.Temporal
 import java.time.temporal.TemporalUnit
 
+@Deprecated("Legacy countdown implementation")
 private const val YEAR_IN_SECONDS = 31556952L
+
 @Suppress("unused")
+@Deprecated("Legacy countdown implementation")
 enum class CountdownUnit(private val duration: Duration) : TemporalUnit, Comparable<CountdownUnit> {
 
     MILLISECONDS(Duration.ofMillis(1)),

@@ -5,18 +5,20 @@ import at.flauschigesalex.lib.base.time.countdown.CountdownFormat.Companion.defa
 import java.time.Duration
 
 @Suppress("unused")
-@ExperimentalStdlibApi
+@Deprecated("Legacy countdown implementation", ReplaceWith("Duration.format(DurationFormatter)", "kotlin.time.Duration"))
 fun Duration.toCountdown(formatter: CountdownFormat = default): String {
     return formatter.format(this)
 }
 
 @Suppress("unused")
+@Deprecated("Legacy countdown implementation", ReplaceWith("Duration.format(DurationFormatter)", "kotlin.time.Duration"))
 object Countdown {
 
     /**
      * Creates a countdown with the current time as start.
      * @see [CountdownFormat]
      */
+    @Deprecated("Legacy countdown implementation", ReplaceWith("Duration.format(DurationFormatter)", "kotlin.time.Duration"))
     fun nowUntil(end: TimeHandler, formatter: CountdownFormat = default): String {
         return TimeHandler.now().toCountdown(end, formatter)
     }
@@ -24,7 +26,7 @@ object Countdown {
     /**
      * @see [CountdownFormat]
      */
-    @Deprecated("legacy", ReplaceWith("toCountdown(end, formatter)", imports = ["TimeHandler"]))
+    @Deprecated("Legacy countdown implementation", ReplaceWith("Duration.format(DurationFormatter)", "kotlin.time.Duration"))
     fun create(start: TimeHandler, end: TimeHandler, formatter: CountdownFormat = default): String {
         return start.toCountdown(end, formatter)
     }
@@ -33,6 +35,7 @@ object Countdown {
      * @see [Duration.toCountdown]
      * @see [CountdownFormat]
      */
+    @Deprecated("Legacy countdown implementation", ReplaceWith("Duration.format(DurationFormatter)", "kotlin.time.Duration"))
     fun create(duration: Duration, formatter: CountdownFormat = default): String {
         return formatter.format(duration)
     }
