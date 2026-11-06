@@ -1,27 +1,31 @@
 package at.flauschigesalex.lib.base.file.env
 
-import at.flauschigesalex.lib.base.file.DataManager
-import at.flauschigesalex.lib.base.file.FileManager
 import at.flauschigesalex.lib.base.file.ResourceManager
+import at.flauschigesalex.lib.base.file.file.FileExtension
+import at.flauschigesalex.lib.base.file.file.FileTypes
+import at.flauschigesalex.lib.base.file.file.create
+import at.flauschigesalex.lib.base.file.file.exists
+import at.flauschigesalex.lib.base.file.file.write
+import java.io.File
 
 @Suppress("unused")
 object Environment {
+    private val file = File(".env")
 
-    private val fields = HashMap<String, String>()
-    private val file = FileManager(".env")
+    private val resourceResource = HashMap<String, String>()
+    private val resourceFile = HashMap<String, String>()
 
     init {
-        if (!file.exists)
-            file.createFile()
+        if (file.exists.not())
+            file.create(FileTypes.File(FileExtension.FILE))
 
-        read(file)
-        read(ResourceManager(".env"))
+        read(file.readText(), true)
+        read(ResourceManager(".env")?.readString(), false)
     }
 
-    private fun read(handler: DataManager?) {
-        handler ?: return
-        val string = handler.readString() ?: return
-
+    private fun read(string: String?, file: Boolean) {
+        string ?: return
+        
         string.split(System.lineSeparator()).mapNotNull {
             if (it.contains('=').not()) return@mapNotNull null
             
@@ -30,16 +34,17 @@ object Environment {
             
             return@mapNotNull key to value
         }.toMap().apply {
-            fields.putAll(this)
+            if (file) resourceFile.putAll(this)
+            else resourceResource.putAll(this)
         }
     }
 
-    operator fun get(key: String) = System.getenv(key) ?: fields[key]
+    operator fun get(key: String) = System.getenv(key) ?: resourceResource[key] ?: resourceFile[key]
     fun getOrDefault(key: String, default: String) = get(key) ?: default
     fun getOrElse(key: String, default: () -> String) = get(key) ?: default()
 
     operator fun set(key: String, value: String) {
-        fields[key] = value
-        file.write(fields.map { "${it.key.trim()}=${it.value.trim()}" }.joinToString(System.lineSeparator()))
+        resourceFile[key] = value
+        file.write(FileTypes.File(FileExtension.ENV), resourceFile)
     }
 }
