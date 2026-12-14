@@ -61,7 +61,7 @@ internal object CommandConfigurator {
                             val string = velocityArgs[index]
                             val success = current.commandInternal.eligibleArguments.filterNot {
                                 argList.contains(it.second)
-                            }.any required@{ (_, any) ->
+                            }.any required@{ [_, any] ->
                                 val type = any.type
                                 val value = type.parse(string, sender) ?: return@required false
 
@@ -238,7 +238,7 @@ internal object CommandConfigurator {
                             val string = mustBeCorrect[index]
                             val success = current.commandInternal.eligibleArguments.filterNot {
                                 argList.contains(it.second)
-                            }.any required@{ (_, any) ->
+                            }.any required@{ [_, any] ->
                                 val type = any.type
                                 val value = runBlocking { type.parse(string, sender) } ?: return@required false
 
