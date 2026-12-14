@@ -15,14 +15,14 @@ enum class DurationFormatterDropRule(
     /**
      * Hides all zero values
      */
-    HIDE_ZERO({ _, (_, value, _) ->
+    HIDE_ZERO({ _, [_, value, _] ->
         value <= 0
     }),
 
     /**
      * Hides all zero values at the end
      */
-    HIDE_ZERO_END({ map, (unit, value, _) ->
+    HIDE_ZERO_END({ map, [unit, value, _] ->
         (map.isNotEmpty() && map.toList().let { list ->
             val index = list.indexOfFirst { it.first == unit }.takeIf { it != -1 }
                 ?: return@let false
@@ -34,7 +34,7 @@ enum class DurationFormatterDropRule(
     /**
      * Hides all zero values at the beginning
      */
-    HIDE_ZERO_BEGIN({ map, (unit, value, _) ->
+    HIDE_ZERO_BEGIN({ map, [unit, value, _] ->
         (map.isNotEmpty() && map.toList().let { list ->
             val index = list.indexOfFirst { it.first == unit }.takeIf { it != -1 }
                 ?: return@let false
@@ -46,7 +46,7 @@ enum class DurationFormatterDropRule(
     /**
      * Hides all zero values at the beginning and end
      */
-    HIDE_ZERO_BEGIN_AND_END({ map, (unit, value, _) ->
+    HIDE_ZERO_BEGIN_AND_END({ map, [unit, value, _] ->
         (map.isNotEmpty() && map.toList().let { list ->
             val index = list.indexOfFirst { it.first == unit }.takeIf { it != -1 }
                 ?: return@let false
@@ -58,7 +58,7 @@ enum class DurationFormatterDropRule(
     /**
      * Show all values
      */
-    NEVER({ _, (_, _, _) ->
+    NEVER({ _, [_, _, _] ->
         false
     }),
     ;

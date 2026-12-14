@@ -26,7 +26,7 @@ data class DurationFormatter(
     val display: Map<TimeUnit, String>,
     val dropRule: DurationFormatterDropRule,
     val separator: String = " ",
-    val formatting: (DurationFormatterEntry) -> String = { (_, value, suffix) -> "$value$suffix" },
+    val formatting: (DurationFormatterEntry) -> String = { [_, value, suffix] -> "$value$suffix" },
 ) {
     companion object {
         /**
