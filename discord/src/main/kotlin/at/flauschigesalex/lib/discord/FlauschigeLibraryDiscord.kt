@@ -6,8 +6,8 @@ import at.flauschigesalex.lib.discord.listener.DiscordListener
 import net.dv8tion.jda.api.JDA
 import java.lang.reflect.Modifier
 
+@Suppress("unused")
 object FlauschigeLibraryDiscord {
-    
     private var isRegistered = false
     
     internal lateinit var JDA: JDA
@@ -22,11 +22,11 @@ object FlauschigeLibraryDiscord {
         
         JDA.addEventListener(CommandListener)
 
-        Reflector.reflect(loader, packages).getSubTypes(DiscordListener::class.java)
+        Reflector.reflect(loader, packages).subTypesOf(DiscordListener::class.java)
             .filterNot {
                 Modifier.isAbstract(it.modifiers)
             }.forEach { listenerClass ->
-                runCatching {
+                val _ = runCatching {
                     listenerClass.kotlin.objectInstance?.let { listener ->
                         JDA.addEventListener(listener)
                     }

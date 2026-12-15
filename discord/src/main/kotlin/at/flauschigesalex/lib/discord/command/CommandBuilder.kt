@@ -7,7 +7,10 @@ import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEve
 import net.dv8tion.jda.api.interactions.commands.DefaultMemberPermissions
 
 @Suppress("unused")
-class CommandBuilder(val name: String, invocation: CommandBuilder.() -> Unit) {
+class CommandBuilder(
+    val name: String,
+    invocation: CommandBuilder.() -> Unit
+) {
     
     internal companion object : Iterable<CommandBuilder> {
         var JDA: JDA = FlauschigeLibraryDiscord.JDA
@@ -20,7 +23,7 @@ class CommandBuilder(val name: String, invocation: CommandBuilder.() -> Unit) {
     
     var description: String = this.name
     var permission: Permission? = null
-    internal val options = mutableSetOf<CommandOption>()
+    private val options = mutableSetOf<CommandOption>()
     
     fun addOption(option: CommandOption) = this.options.add(option)
     fun addOptions(options: Collection<CommandOption>) = this.options.addAll(options)
@@ -46,8 +49,8 @@ class CommandBuilder(val name: String, invocation: CommandBuilder.() -> Unit) {
         this.isRegistered = true
         
         JDA.upsertCommand(name, description).also { command ->
-            options.forEach { option ->
-                command.addOption(option.type, option.name, option.description, option.required, option.autoComplete)
+            options.forEach { (val type, val name, val description, val required, val autoComplete) ->
+                command.addOption(type, name, description, required, autoComplete)
             }
             permission?.let { permission -> command.setDefaultPermissions(DefaultMemberPermissions.enabledFor(permission)) }
             command.queue()
