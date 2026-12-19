@@ -47,13 +47,38 @@ data class DurationFormatter(
          * @see DurationFormatterDropRule
          * @see DurationFormatter
          */
-        @JvmStatic val DEFAULT: DurationFormatter = DurationFormatter(mapOf(
+        @JvmStatic val DEFAULT_NS: DurationFormatter = DurationFormatter(mapOf(
             TimeUnit.DAYS to "d",
             TimeUnit.HOURS to "h",
             TimeUnit.MINUTES to "m",
             TimeUnit.SECONDS to "s",
             TimeUnit.MILLISECONDS to "ms",
             TimeUnit.NANOSECONDS to "ns",
+        ), DurationFormatterDropRule.HIDE_ZERO_BEGIN_AND_END)
+        
+        /**
+         * Examples for ISO-8601 durations formatted with the default formatter:
+         * - PT2H0M4.005S -> 2h 0m 4s 5ms
+         * - PT24H0M3S -> 1d 0h 0m 3s
+         * - PT26H -> 1d 2h
+         * 
+         * [DurationFormatterDropRule.HIDE_ZERO_BEGIN_AND_END]
+         * 
+         * Displayed fields:
+         * - [TimeUnit.DAYS]
+         * - [TimeUnit.HOURS]
+         * - [TimeUnit.SECONDS]
+         * - [TimeUnit.MILLISECONDS]
+         * 
+         * @see DurationFormatterDropRule
+         * @see DurationFormatter
+         */
+        @JvmStatic val DEFAULT: DurationFormatter = DurationFormatter(mapOf(
+            TimeUnit.DAYS to "d",
+            TimeUnit.HOURS to "h",
+            TimeUnit.MINUTES to "m",
+            TimeUnit.SECONDS to "s",
+            TimeUnit.MILLISECONDS to "ms",
         ), DurationFormatterDropRule.HIDE_ZERO_BEGIN_AND_END)
     }
 
